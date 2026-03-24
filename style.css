@@ -1,0 +1,109 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;700&display=swap');
+
+body{
+    height: 100vh;
+    width: 100vw;
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    perspective: 1000px;
+}
+.box{
+    height: 550px;
+    width: 380px;
+    background: linear-gradient(145deg, #2e2e2e, #242424);
+    background-color: #2e2d2d;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), /* Ombra morbida sul tavolo */
+        0 1px 0 rgba(255, 255, 255, 0.1) inset, /* Riflesso luce sul bordo alto */
+        0 -1px 0 rgba(0, 0, 0, 0.5) inset; /* Ombra sul bordo basso */;
+    border: 1px solid #1a1a1a;
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    border-radius: 2rem;
+    transform: rotateX(15deg) rotateY(-10deg) rotateZ(5deg);
+    transform-style: preserve-3d;
+    transition: transform 0.5s ease;
+    position: relative;
+}
+
+.box:after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 5%;
+    width: 90%;
+    height: 20px;
+    background: rgba(0,0,0,0.3);
+    filter: blur(10px);
+    z-index: -1;
+}
+
+.box:hover {
+    transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg); /* Torna dritta al passaggio del mouse */
+}
+
+.display{
+height: 20%;
+width: 100%;
+font-family:'Orbitron', sans-serif;
+color:#00ff00;
+text-shadow: 0 0 5px rgba(0, 255, 0, 0.7);
+font-size: 2rem;
+letter-spacing: -1px;
+background-color: black;
+flex-grow: 0;
+}
+
+.buttons{
+    height: 80%;
+display: flex;
+flex-wrap: wrap;
+flex-grow: 1;
+gap: 10px;
+
+}
+
+.button{
+    height: calc((100% / 5) - 10px + (10px / 5));
+    /*  */
+    width: calc((100% / 4) - 10px + (10px / 4));
+    background-color: black;
+    color: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 1rem;
+    box-sizing: border-box;
+    cursor: pointer;
+
+}
+.button:hover {
+opacity: 0.5;
+}
+
+#equal{
+width: calc((100% / 2) - 10px + (10px / 2));
+
+}
+.operation{
+background: rgb(97, 98, 97);
+}
+.delete{
+    background-color: orange;
+}
+#clear{
+    width:calc((100% / 2) - 10px + (10px / 2));
+
+}
+.first-operand {
+    position: absolute;
+    font-size: 1ch;
+    left: 1rem;
+    top: 1rem;
+}
